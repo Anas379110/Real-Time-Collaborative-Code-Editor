@@ -1,21 +1,20 @@
-# محرر أكواد تشاركي في الوقت الفعلي
-**Real-Time Collaborative Code Editor** · التصنيف: هندسة برمجيات
+# Real-Time Collaborative Code Editor
+**Real-Time Collaborative Code Editor** · Category: Software Engineering
 
-> هذا المشروع خاص بشركة/عميل محدد، والكود المصدري غير منشور.
 > Private client work — the source code is not public.
 
-## نبذة عن المشروع
-محرر أكواد متعدد المستخدمين في المتصفح مع خوارزمية OT.
+## Project overview
+Browser-based multi-user code editor with an OT algorithm.
 
-## أبرز النقاط
-- خوارزمية OT لحل التعارضات في الوقت الفعلي
-- Redis Pub/Sub للخوادم الموزعة أفقياً
-- تمييز صيغة لأكثر من 20 لغة
+## Highlights
+- OT algorithm for resolving real-time conflicts
+- Redis Pub/Sub for horizontally distributed servers
+- Syntax highlighting for more than 20 languages
 
-## الدور
-مهندس برمجيات: تصميم المعمارية وبناء المكونات الأساسية والنشر والأتمتة.
+## Role
+Software Engineer: architecture design, building core components, deployment and automation.
 
-## التقنيات المستخدمة
+## Technologies used
 TypeScript, Node.js, React, WebSockets, Redis Pub/Sub, PostgreSQL, Docker
 
-التفاصيل في [TECHSTACK.md](./TECHSTACK.md).
+Details in [TECHSTACK.md](./TECHSTACK.md).

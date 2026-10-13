@@ -1,4 +1,4 @@
-# 🛠️ التقنيات المستخدمة — محرر أكواد تشاركي في الوقت الفعلي
+# 🛠️ Technologies Used — Real-Time Collaborative Code Editor
 
 - TypeScript
 - Node.js
