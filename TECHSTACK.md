@@ -1,16 +1,9 @@
 # 🛠️ التقنيات المستخدمة — محرر أكواد تشاركي في الوقت الفعلي
 
-### الخلفية (Backend)
+- TypeScript
 - Node.js
-### قواعد البيانات والتخزين
-- MongoDB
-### الاتصال اللحظي / الرسائل
-- WebSocket
+- React
+- WebSockets
 - Redis Pub/Sub
-### أدوات مساندة (في كل المشاريع)
-- **Git** لإدارة الإصدارات مع نموذج Branching منظم (Feature Branches + Pull Requests)
-- **اختبارات آلية**: اختبارات وحدة (Unit Tests) للمنطق الحساس، واختبارات تكامل (Integration Tests) لنقاط الـ API الأساسية
-- **مراقبة وتسجيل (Logging & Monitoring)**: تجميع مركزي للسجلات وتنبيهات عند تجاوز حدود معينة في الأداء أو الأخطاء
-
----
-*جزء من [توثيق المشروع الكامل](./PROJECT.md)*
+- PostgreSQL
+- Docker
