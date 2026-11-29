@@ -1,7 +1,7 @@
 # Real-Time Collaborative Code Editor
 **Real-Time Collaborative Code Editor** · Category: Software Engineering
 
-> Private client work — the source code is not public.
+> The source code is not published in this repository.
 
 ## Project overview
 Browser-based multi-user code editor with an OT algorithm.
