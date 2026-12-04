@@ -2,6 +2,8 @@
 
 A browser editor where several people edit the same text at once. Edits are merged with Operational Transformation (OT), so everyone ends with the same document without locking.
 
+**Live:** https://real-time-collaborative-code-editor-5frf.onrender.com/ (free Render instance: sleeps after 15 minutes idle and takes about a minute to wake; the disk resets, so SQLite data and in-memory rooms do not persist).
+
 ## What it does
 - Rooms: open `/?room=name`, share the link, and everyone in that room edits one document.
 - OT for plain text: insert and delete operations, transformed against concurrent edits on the server and in each client. Late joiners get the merged document.
