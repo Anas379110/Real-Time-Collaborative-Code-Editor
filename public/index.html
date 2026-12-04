@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collaborative Code Editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;height:100vh}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:#1e293b}
+header h1{font-size:1rem;margin:0;flex:1 1 200px}input,button{padding:6px 10px;border-radius:6px;border:0}button{background:#38bdf8;color:#0f172a;font-weight:600;cursor:pointer}
+#status{font-size:.85rem;opacity:.85}#wrap{flex:1;display:flex;min-height:0}
+#nums{width:48px;padding:12px 6px;text-align:right;color:#64748b;font:14px/1.5 ui-monospace,monospace;background:#0b1220;overflow:hidden;white-space:pre}
+#ed{flex:1;padding:12px;border:0;outline:0;resize:none;background:#0f172a;color:#e2e8f0;font:14px/1.5 ui-monospace,monospace;tab-size:2;white-space:pre;overflow:auto}
+</style></head>
+<body>
+<header><h1>Real-Time Collaborative Code Editor</h1>
+<label>Room <input id="room" size="12"></label><button id="join">Join</button><button id="copy">Copy link</button><span id="status">connecting...</span></header>
+<div id="wrap"><div id="nums">1</div><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" disabled></textarea></div>
+<script src="/ot.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const room = (params.get('room') || 'main').replace(/[^\w-]/g, '').slice(0, 40) || 'main';
+$('room').value = room;
+$('join').onclick = () => { location.search = '?room=' + encodeURIComponent($('room').value || 'main'); };
+$('copy').onclick = () => navigator.clipboard && navigator.clipboard.writeText(location.href);
+const ed = $('ed');
+let client = null, users = 1, ws;
+function lines() { $('nums').textContent = Array.from({ length: ed.value.split('\n').length }, (_, i) => i + 1).join('\n'); }
+function status(t) { $('status').textContent = t; }
+function connect() {
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws?room=' + encodeURIComponent(room));
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.type === 'init') {
+      client = new OT.Client(m.doc, (msg) => ws.send(JSON.stringify(msg)));
+      client.rev = m.rev; users = m.users;
+      ed.value = m.doc; ed.disabled = false; lines(); status('connected, ' + users + ' here');
+    } else if (m.type === 'ack') client.ack(m.n);
+    else if (m.type === 'ops') {
+      let c = ed.selectionStart, d = ed.selectionEnd;
+      for (const o of m.ops) {
+        const shift = (x) => o.t === 'i' ? (x >= o.p ? x + o.s.length : x) : (x >= o.p + o.n ? x - o.n : x > o.p ? o.p : x);
+        c = shift(c); d = shift(d);
+      }
+      client.remote(m.ops);
+      ed.value = client.doc; ed.setSelectionRange(c, d); lines();
+    } else if (m.type === 'users') { users = m.users; status('connected, ' + users + ' here'); }
+  };
+  ws.onclose = () => { ed.disabled = true; status('disconnected, retrying...'); setTimeout(connect, 1500); };
+}
+ed.addEventListener('input', () => { if (client) { client.local(OT.diff(client.doc, ed.value)); lines(); } });
+ed.addEventListener('scroll', () => { $('nums').scrollTop = ed.scrollTop; });
+ed.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertText', false, '  '); }
+});
+connect();
+</script></body></html>

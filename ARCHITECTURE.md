@@ -1,3 +1,5 @@
+> Note: this document describes the target design. The current build is the single-server editor in README.md (Node.js, ws, OT). Redis Pub/Sub, PostgreSQL, React and multi-language highlighting are future development.
+
 # 🏗️ المعمارية — محرر أكواد تشاركي في الوقت الفعلي
 
 ## نظرة عامة على المعمارية

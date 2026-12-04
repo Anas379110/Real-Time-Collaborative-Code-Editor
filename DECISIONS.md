@@ -1,3 +1,5 @@
+> Note: this document describes the target design. The current build is the single-server editor in README.md (Node.js, ws, OT). Redis Pub/Sub, PostgreSQL, React and multi-language highlighting are future development.
+
 # 📋 القرارات المعمارية (ADR) — محرر أكواد تشاركي في الوقت الفعلي
 
 سجل موجز لأهم القرارات التقنية التي تم اتخاذها في هذا المشروع، مع السياق والسبب والمقايضة (Trade-off) لكل قرار.
